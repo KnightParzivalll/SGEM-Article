@@ -28,4 +28,4 @@ dist: article.tex misisarticle.cls Makefile README.md LICENSE-LPPL | figures
 clean:
 	rm -rf build dist
 	rm -f *.aux *.log *.out *.toc *.bbl *.blg *.bcf *.run.xml *.xdv *.synctex.gz *.fls *.fdb_latexmk
-	rm -f article.pdf $(FIGURE_PDFS)
+	rm -f article.pdf

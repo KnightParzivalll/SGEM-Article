@@ -56,7 +56,10 @@ jobs:
           EOF
           tectonic -o .ci-fontcheck .ci-fontcheck/fontcheck.tex
 
-      - name: Build article and figures
+      - name: Check direct build with committed figures
+        run: tectonic article.tex
+
+      - name: Rebuild figures and article from source
         run: make -B SHELL=bash article
 
       - name: Upload article PDF

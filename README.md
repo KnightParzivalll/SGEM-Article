@@ -38,19 +38,25 @@
 
 Откройте [сборки Build](https://github.com/KnightParzivalll/SGEM-Article/actions/workflows/build.yml), выберите успешный запуск и скачайте **`article.pdf`** из раздела **Artifacts**.
 
-### Локальная сборка
+### Прямая сборка
 
-Для сборки нужны GNU Make и Tectonic (в CI используется версия 0.17.0). Для оформления статьи как в CI установите **Times New Roman** и **Courier New**.
-
-Рисунки используют **Liberation Sans 2.1.5** из [каталога проекта](fonts/liberation-sans/). Все четыре начертания включены в репозиторий. Устанавливать их в систему не требуется.
+В репозиторий включены все десять PDF рисунков. Для сборки статьи достаточно Tectonic (в CI используется версия 0.17.0). Для оформления как в CI установите **Times New Roman** и **Courier New**.
 
 ```sh
 git clone https://github.com/KnightParzivalll/SGEM-Article.git
 cd SGEM-Article
-make article
+tectonic article.tex
 ```
 
-Команда собирает десять рисунков из исходников TeX и PNG в `figures/`, затем создаёт **`build/article.pdf`**. Для сборки только рисунков используйте `make figures`, для удаления результатов сборки — `make clean`.
+Готовый файл `article.pdf` появится в корне проекта.
+
+### Сборка через GNU Make
+
+Команда `make article` обновляет рисунки при изменении исходников TeX, PNG или шрифтов и собирает статью в `build/article.pdf`. Для рисунков используется [Liberation Sans 2.1.5](fonts/liberation-sans/) из репозитория.
+
+- `make figures` обновляет только рисунки. После редактирования добавьте в коммит исходники и соответствующие PDF.
+- `make -B article` принудительно пересобирает все рисунки и статью. В CI эта команда выполняется после проверки прямой сборки.
+- `make clean` удаляет результаты сборки статьи и архив Overleaf, сохраняя PDF рисунков.
 
 ### Overleaf
 
