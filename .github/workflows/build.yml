@@ -57,7 +57,7 @@ jobs:
           tectonic -o .ci-fontcheck .ci-fontcheck/fontcheck.tex
 
       - name: Build article and figures
-        run: make SHELL=bash article
+        run: make -B SHELL=bash article
 
       - name: Upload article PDF
         if: always() && steps.fonts.outcome == 'success' && hashFiles('build/article.pdf') != ''
