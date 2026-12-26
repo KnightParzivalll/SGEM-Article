@@ -40,7 +40,9 @@
 
 ### Локальная сборка
 
-Понадобятся GNU Make, Tectonic (в CI используется **0.17.0**) и шрифт **Liberation Sans** для рисунков. Для оформления как в CI установите также **Times New Roman** и **Courier New**.
+Для сборки нужны GNU Make и Tectonic (в CI используется версия 0.17.0). Для оформления статьи как в CI установите **Times New Roman** и **Courier New**.
+
+Рисунки используют **Liberation Sans 2.1.5** из [каталога проекта](fonts/liberation-sans/). Все четыре начертания включены в репозиторий. Устанавливать их в систему не требуется.
 
 ```sh
 git clone https://github.com/KnightParzivalll/SGEM-Article.git
@@ -56,6 +58,7 @@ make article
 
 ## Лицензии
 
+- [Liberation Sans 2.1.5](https://github.com/liberationfonts/liberation-fonts/releases/tag/2.1.5) распространяется по [SIL Open Font License 1.1](fonts/liberation-sans/LICENSE).
 - Класс вёрстки [`misisarticle.cls`](misisarticle.cls) распространяется по LaTeX Project Public License 1.3c или более поздней версии. Файл [`LICENSE-LPPL`](LICENSE-LPPL) содержит текст LPPL 1.3c и относится только к этому классу.
 - Авторский текст статьи в исходнике [`article.tex`](article.tex) и в собранном PDF распространяется по лицензии [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Авторы — И. В. Рябов и А. В. Белик.
 

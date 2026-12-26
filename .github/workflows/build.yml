@@ -19,10 +19,8 @@ jobs:
         with:
           tectonic-version: "0.17.0"
 
-      - name: Install GNU Make and Liberation Sans
-        run: |
-          choco install make --yes --no-progress
-          choco install liberationfonts --version=2.1.5 --yes --no-progress
+      - name: Install GNU Make
+        run: choco install make --yes --no-progress
 
       - name: Check fonts
         id: fonts
@@ -39,9 +37,6 @@ jobs:
           \IfFontExistsTF{Courier New}{}{%
             \PackageError{fontcheck}{Courier New is not installed}{}%
           }
-          \IfFontExistsTF{Liberation Sans}{}{%
-            \PackageError{fontcheck}{Liberation Sans is not installed}{}%
-          }
           \setmainfont{Times New Roman}[
             Ligatures=TeX,
             BoldFont={Times New Roman Bold},
@@ -55,11 +50,8 @@ jobs:
             BoldItalicFont={Times New Roman Bold Italic},
           ]
           \newfontfamily\cyrillicfonttt{Courier New}
-          \newfontfamily\cyrillicfontsf{Liberation Sans}
           \begin{document}
           Проверка \textbf{жирный} \textit{курсив} \texttt{абв}
-
-          \textsf{Граф \textbf{вершина} \textit{ребро} \textbf{\textit{связь}}}
           \end{document}
           EOF
           tectonic -o .ci-fontcheck .ci-fontcheck/fontcheck.tex
