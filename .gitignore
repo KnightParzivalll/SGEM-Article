@@ -14,7 +14,6 @@
 *.pdf
 
 /build/
-example/build/*
 dist/
 
 # OS / editor

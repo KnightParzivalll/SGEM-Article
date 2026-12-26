@@ -1,0 +1,92 @@
+\documentclass[border=0pt]{standalone}
+\usepackage[no-math]{fontspec}
+\setmainfont{Liberation Sans}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{182B3B}
+\definecolor{sea}{HTML}{006D78}
+\definecolor{clay}{HTML}{B23F17}
+\definecolor{slate}{HTML}{465D6A}
+\definecolor{edge}{HTML}{AABBC3}
+\definecolor{fog}{HTML}{F0F3F5}
+\definecolor{foam}{HTML}{EAF4F5}
+\definecolor{sand}{HTML}{FCF1EB}
+\newcommand{\bodyfont}{\fontsize{8.5bp}{10.1bp}\selectfont}
+\newcommand{\detail}{\fontsize{8bp}{9.5bp}\selectfont}
+\newcommand{\emphfont}{\bodyfont\bfseries}
+\newcommand{\mathlabel}[1]{{\fontsize{9.5bp}{10bp}\selectfont$#1$}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,
+ every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\bodyfont,align=center},
+ stem/.style={draw=slate,line width=.54pt,rounded corners=.65mm},
+ flow/.style={stem,-{Latex[length=1.48mm,width=1.28mm]}},
+ data/.style={flow,draw=sea,line width=.64pt},
+ bypass/.style={flow,draw=clay,dash pattern=on 2.2pt off 1.65pt},
+ box/.style={rounded corners=.92mm,line width=.45pt}]
+\newcommand{\panel}[5]{\path[box,#5] (#1,#2) rectangle (#3,#4);}
+% Inputs
+\panel{.15}{.15}{41.55}{12.35}{fill=fog}
+\panel{44.55}{.15}{85.95}{12.35}{fill=fog}
+\node[font=\emphfont] at (20.85,3.8) {Исходное изображение};
+\node[text=slate] at (20.85,8.65) {\mathlabel{I}};
+\node[font=\emphfont] at (65.25,3.8) {Запись LaTeX \mathlabel{L}};
+\node[text=slate] at (65.25,8.65) {Рендеринг \mathlabel{R(L)}};
+\draw[flow] (20.85,12.35) -- (20.85,16);
+\draw[flow] (65.25,12.35) -- (65.25,16);
+\panel{.15}{16}{85.95}{23.6}{fill=foam,draw=sea}
+\node[font=\emphfont,text=sea] at (43.05,19.8) {Выделение связных компонентов};
+% Input to the two branches
+\draw[flow] (14.3,23.6) -- (14.3,27.5);
+\draw[flow] (65.75,23.6) -- (65.75,27.5);
+\panel{.15}{27.5}{28.45}{37.6}{fill=fog}
+\panel{45.55}{27.5}{85.95}{37.6}{fill=fog}
+\node at (14.3,32.55) {Вырезки\\компонентов};
+\node at (65.75,32.55) {Пространственные\\графы \mathlabel{G_I} и \mathlabel{G_R}};
+\draw[data] (14.3,37.6)--(14.3,42.5);
+\draw[flow] (65.75,37.6)--(65.75,42.5);
+\panel{.15}{42.5}{28.45}{51.5}{fill=ink}
+\node[font=\emphfont,text=white] at (14.3,47) {SGEM-MSN};
+\panel{45.55}{42.5}{85.95}{51.5}{fill=foam,draw=sea}
+\node[font=\emphfont,text=sea] at (65.75,47) {Сопоставление вершин};
+% Matching selects the pairs to be scored. The returned values refine the assignment.
+\draw[data] (45.55,45.1) -- (28.45,45.1);
+\node[text=sea,font=\detail] at (37,42.85) {Пары};
+\draw[data] (28.45,48.9) -- (45.55,48.9);
+\node[text=sea,font=\detail] at (37,51.25) {Оценки};
+\draw[flow] (65.75,51.5) -- (65.75,54.8) -| (43.05,58.2);
+% Only graph matches with full coverage and sufficient edge agreement are scored.
+\path[draw=slate,fill=white,line width=.55pt,rounded corners=.5mm] (23.55,65.6)--(43.05,58.2)--(62.55,65.6)--(43.05,73)--cycle;
+\node[font=\detail] at (43.05,65.6) {Совмещение\\успешно?};
+\draw[bypass] (62.55,65.6)--(84.65,65.6) |- (81.35,95.85);
+\node[text=clay,font=\detail\bfseries] at (73.55,63.15) {Нет};
+\draw[stem] (43.05,73) -- (43.05,76.45);
+\node[text=sea,font=\detail\bfseries,anchor=west] at (45.2,74) {Да};
+\draw[flow] (43.05,76.45) -| (28.1,79.8);
+\draw[flow] (43.05,76.45) -| (58,79.8);
+\fill[slate] (43.05,76.45) circle(.36mm);
+\draw[data] (14.3,51.5) -- (14.3,79.8);
+\node[fill=white,inner sep=1.6pt,font=\detail,text=sea] at (12.4,65.6) {Баллы\\назначенных\\пар при успехе};
+\begin{scope}[yshift=-5.8mm]
+% Scores, decision and outcomes
+\panel{4.75}{74}{41.95}{82.3}{fill=foam}
+\panel{44.15}{74}{81.35}{82.3}{fill=foam}
+\node[text=sea,font=\detail\bfseries] at (23.35,78.15) {Визуальная оценка \mathlabel{S_v}};
+\node[text=sea,font=\detail\bfseries] at (62.75,78.15) {Структурная оценка \mathlabel{S_s}};
+\draw[flow] (23.35,82.3)--(23.35,85.8);
+\draw[flow] (62.75,82.3)--(62.75,85.8);
+\panel{4.75}{85.8}{81.35}{95.9}{fill=white,draw=ink,line width=.6pt}
+\node[font=\emphfont] at (43.05,88.95) {Принятие решения};
+\node[font=\detail,text=slate] at (43.05,93.05) {При необходимости — повторная обработка};
+\draw[flow] (20.85,95.9) -- (20.85,99.5);
+\draw[flow] (65.25,95.9) -- (65.25,99.5);
+\panel{.15}{99.5}{41.55}{110.35}{fill=foam}
+\panel{44.55}{99.5}{85.95}{110.35}{fill=sand}
+\node[font=\detail\bfseries,text=sea] at (20.85,102.8) {Автоматическое принятие};
+\node[font=\detail\bfseries,text=clay] at (65.25,102.8) {Ручная проверка};
+\node at (20.85,107.1) {\mathlabel{F(I,L)=1}};
+\node at (65.25,107.1) {\mathlabel{F(I,L)=0}};
+\end{scope}
+\pgfresetboundingbox
+\path[use as bounding box] (0,0) rectangle (86.1,116.3);
+\end{tikzpicture}
+\end{document}

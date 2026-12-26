@@ -1,0 +1,97 @@
+\documentclass[border=0pt]{standalone}
+\usepackage[no-math]{fontspec}
+\setmainfont{Liberation Sans}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{182B3B}
+\definecolor{sea}{HTML}{006D78}
+\definecolor{clay}{HTML}{B23F17}
+\definecolor{slate}{HTML}{465D6A}
+\definecolor{edge}{HTML}{AABBC3}
+\definecolor{fog}{HTML}{F0F3F5}
+\definecolor{foam}{HTML}{EAF4F5}
+\definecolor{sand}{HTML}{FCF1EB}
+\newcommand{\bodyfont}{\fontsize{8.5bp}{10.1bp}\selectfont}
+\newcommand{\detail}{\fontsize{8bp}{9.5bp}\selectfont}
+\newcommand{\emphfont}{\bodyfont\bfseries}
+\newcommand{\mathlabel}[1]{{\fontsize{9.5bp}{10bp}\selectfont$#1$}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,
+ every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\bodyfont,align=center},
+ stem/.style={draw=slate,line width=.54pt,rounded corners=.65mm},
+ flow/.style={stem,-{Latex[length=1.48mm,width=1.28mm]}},
+ data/.style={flow,draw=sea,line width=.64pt},
+ bypass/.style={flow,draw=clay,dash pattern=on 2.2pt off 1.65pt},
+ box/.style={rounded corners=.92mm,line width=.45pt}]
+\newcommand{\panel}[5]{\path[box,#5] (#1,#2) rectangle (#3,#4);}
+
+% Shared encoder applied to each crop independently, inference only.
+\panel{.12}{.1}{85.98}{6.8}{fill=fog}
+\node[font=\emphfont] at (43.05,3.45) {а) Архитектура SGEM-MSN};
+\panel{.15}{9.1}{41.55}{17}{fill=white,draw=edge}
+\panel{44.55}{9.1}{85.95}{17}{fill=white,draw=edge}
+\node[font=\detail] at (20.85,13.05) {Вырезка из \mathlabel{I}\quad \mathlabel{24\times24}};
+\node[font=\detail] at (65.25,13.05) {Вырезка из \mathlabel{R(L)}\quad \mathlabel{24\times24}};
+\draw[flow] (20.85,17)--(20.85,19.5)-|(14.6,22.4);
+\draw[flow] (65.25,17)--(65.25,19.5)-|(36.5,22.4);
+\panel{.15}{22.4}{50.95}{76.75}{fill=fog}
+\panel{.15}{22.4}{50.95}{29.6}{fill=ink}
+\node[text=white,font=\emphfont] at (25.55,26) {Общий кодировщик};
+\node[text=sea,font=\emphfont] at (68.275,26) {Сравнение карт};
+\foreach \y/\level/\chan/\size in {35.5/1/16/12,48.7/2/32/6,61.9/3/64/3}{
+ \ifnum\level=2
+  \panel{2.25}{\y-5.2}{48.85}{\y+5.2}{fill=white,draw=edge}
+  \node[font=\detail\bfseries] at (12.8,\y-2.1) {Блок 2};
+  \node at (34,\y-2.1) {\mathlabel{\chan\times\size\times\size}};
+  \node[font=\detail] at (25.55,\y+2.25) {Вход ветви + её выход (2 свёртки)};
+ \else
+  \panel{2.25}{\y-3.8}{48.85}{\y+3.8}{fill=white,draw=edge}
+  \node[font=\detail\bfseries] at (12.8,\y) {Блок \level};
+  \node at (34,\y) {\mathlabel{\chan\times\size\times\size}};
+ \fi
+ \draw[data] (48.85,\y)--(54.6,\y);
+
+ \panel{54.6}{\y-3.8}{81.95}{\y+3.8}{fill=foam}
+ \node[text=sea,font=\detail] at (68.275,\y) {\mathlabel{m_{\level}}\hspace{.9mm}(\chan\ признаков)};
+ \draw[sea,line width=.6pt] (81.95,\y)--(85.1,\y);
+}
+\foreach \start in {39.3,53.9,65.7}
+ \draw[flow] (25.55,\start)--(25.55,\start+4.2);
+\panel{2.25}{69.9}{48.85}{75.35}{fill=white,draw=edge}
+\node[font=\detail] at (25.55,72.625) {Векторы \mathlabel{z,z'} по 128 признаков};
+\draw[data] (48.85,72.625) -- (54.6,72.625);
+\panel{54.6}{69.9}{81.95}{75.35}{fill=foam}
+\node[text=sea] at (68.275,72.625) {\mathlabel{z\odot z'}};
+\draw[sea,line width=.6pt] (81.95,72.625) -- (85.1,72.625);
+\draw[data] (85.1,35.5)--(85.1,78)-|(62,81);
+\foreach \y in {48.7,61.9,72.625} \fill[sea] (85.1,\y) circle (.4mm);
+\draw[flow] (25.55,75.35)--(25.55,78)-|(17.6,81);
+\panel{.15}{81}{35.05}{92.6}{fill=foam,draw=sea}
+\panel{38.05}{81}{85.95}{92.6}{fill=foam,draw=sea}
+\node[text=sea] at (17.6,84.5) {\mathlabel{u=f(|z-z'|)}};
+\node[text=sea] at (62,84.5) {\mathlabel{v=g([m_1,m_2,m_3,z\odot z'])}};
+\node[font=\detail] at (17.6,89.25) {128 → 64 → 1};
+\node[font=\detail] at (62,89.25) {240 → 48 → 1};
+\draw[flow] (17.6,92.6) -- (17.6,95.2) -| (43.05,98.1);
+\draw[stem] (62,92.6) -- (62,95.2) -- (43.05,95.2);
+\fill[slate] (43.05,95.2) circle (.36mm);
+\panel{14.5}{98.1}{71.6}{105.9}{fill=ink}
+\node[text=white,font=\emphfont] at (43.05,102) {Сходство пары\quad\mathlabel{s=\sigma(u+v)}};
+% Native 24x24 inputs and archived scores in I, R(L) order.
+\panel{.12}{109}{85.98}{115.7}{fill=fog}
+\node[font=\emphfont] at (43.05,112.35) {б) Примеры оценки сходства};
+\foreach \x in {28.65,57.45} \draw[edge,line width=.45pt] (\x,117.9)--(\x,140.4);
+\newcommand{\examplepair}[6]{
+ \node at (#1-5.7,119.5) {\mathlabel{#2}};
+ \node at (#1+5.7,119.5) {\mathlabel{#3}};
+ \node at (#1-5.7,127.75) {\includegraphics[width=10.4mm]{#4.png}};
+ \node at (#1+5.7,127.75) {\includegraphics[width=10.4mm]{#5.png}};
+ \node[font=\emphfont] at (#1,137.35) {\mathlabel{s=}\,#6};
+}
+\examplepair{14.25}{M}{M}{sce0006681-source-3}{sce0006681-render-0}{0,9998}
+\examplepair{43.05}{S}{5}{sce0006037-source-3}{sce0006037-render-3}{0,0015}
+\examplepair{71.85}{1}{\mathrm{l}\,\hbox{\detail(буква)}}{sce0004972-source-2}{sce0004972-render-0}{0,8759}
+\pgfresetboundingbox
+\path[use as bounding box] (0,0) rectangle (86.1,140.8);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,89 @@
+\documentclass[border=0pt]{standalone}
+\usepackage[no-math]{fontspec}
+\setmainfont{Liberation Sans}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{182B3B}
+\definecolor{sea}{HTML}{006D78}
+\definecolor{clay}{HTML}{B23F17}
+\definecolor{slate}{HTML}{465D6A}
+\definecolor{edge}{HTML}{AABBC3}
+\definecolor{fog}{HTML}{F0F3F5}
+\definecolor{foam}{HTML}{EAF4F5}
+\definecolor{sand}{HTML}{FCF1EB}
+\newcommand{\bodyfont}{\fontsize{8.5bp}{10.1bp}\selectfont}
+\newcommand{\detail}{\fontsize{8bp}{9.5bp}\selectfont}
+\newcommand{\emphfont}{\bodyfont\bfseries}
+\newcommand{\mathlabel}[1]{{\fontsize{9.5bp}{10bp}\selectfont$#1$}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,
+ every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\bodyfont,align=center},
+ stem/.style={draw=slate,line width=.54pt,rounded corners=.65mm},
+ flow/.style={stem,-{Latex[length=1.48mm,width=1.28mm]}},
+ data/.style={flow,draw=sea,line width=.64pt},
+ bypass/.style={flow,draw=clay,dash pattern=on 2.2pt off 1.65pt},
+ box/.style={rounded corners=.92mm,line width=.45pt}]
+\newcommand{\panel}[5]{\path[box,#5] (#1,#2) rectangle (#3,#4);}
+
+% Schematic LaTeX fragments; no scores are measured on this typesetting.
+\tikzset{
+ before/.style={draw=sea,fill=foam,line width=.6pt,rounded corners=.5mm},
+ after/.style={draw=clay,fill=sand,line width=.67pt,dash pattern=on 1.8pt off 1.1pt,rounded corners=.5mm},
+ eq/.style={anchor=base,scale=1.19,font=\fontsize{10pt}{12pt}\selectfont},
+ equal/.style={draw=slate,line width=.7pt,-{Latex[length=1.85mm,width=1.55mm]}},
+ small/.style={font=\detail,text=slate}}
+\newcommand{\markpart}[3]{\tikz[baseline=(ch.base)]{\node[#1,font=\fontsize{10pt}{12pt}\selectfont,scale={#2/12},inner sep=.57mm] (ch) {$#3$};}}
+\newcommand{\orig}[1]{\markpart{before}{9}{#1}}
+\newcommand{\edit}[1]{\markpart{after}{9}{#1}}
+\newcommand{\heading}[2]{
+ \panel{.15}{.1}{41.55}{7.3}{fill=fog}
+ \panel{44.55}{.1}{85.95}{7.3}{fill=fog}
+ \node[font=\detail\bfseries] at (20.85,3.7) {#1};
+ \node[font=\detail\bfseries] at (65.25,3.7) {#2};}
+\newcommand{\arrows}[1]{
+ \draw[equal] (18.35,#1)--(23.35,#1);
+ \draw[equal] (62.75,#1)--(67.75,#1);}
+\path[before] (4.4,1) rectangle (9.4,5);
+\node[anchor=west,font=\detail] at (11.4,3) {Исходная запись};
+\path[after] (45.55,1) rectangle (50.55,5);
+\node[anchor=west,font=\detail] at (52.55,3) {Изменённая запись};
+\draw[edge,line width=.4pt] (43.05,8)--(43.05,95.3);
+% a: SGEM-Holdout sce0006681. b: SGEM-2000-R20 spe0172029.
+\begin{scope}[shift={(0,8)}]
+ \heading{а) Инверсия индекса}{б) Перенос на строку}
+ \arrows{15.6}
+ \node[eq] at (9.35,16.9) {$w_{\orig{M}}=2$};
+ \node[eq] at (32.35,16.9) {$w^{\edit{M}}=2$};
+ \node[eq] at (53.75,16.9) {$y(t_{\orig{n}})$};
+ \node[eq] at (76.75,16.9) {$y(t\,\markpart{after}{12}{n})$};
+ \node[small] at (20.85,24.55) {Индекс \mathlabel{M} перенесён вверх};
+ \node[small] at (65.25,24.55) {\mathlabel{n} на одной строке с \mathlabel{t}};
+\end{scope}
+% c: SGEM-2000-R20 sce0001503. d: geometry_study/extra 494321 (fraction).
+\begin{scope}[shift={(0,36.8)}]
+ \heading{в) Порядок по горизонтали}{г) Порядок по вертикали}
+ \arrows{16.3}
+ \node[eq] at (9.35,17.35) {$\mathrm{H}_{\orig{2}}\mathrm{O}$};
+ \node[eq] at (32.35,17.35) {$\mathrm{HO}_{\edit{2}}$};
+ \node[eq] at (53.75,17.35) {$\displaystyle\frac{\markpart{before}{11}{j}}{u}$};
+ \node[eq] at (76.75,17.35) {$\displaystyle\frac{u}{\markpart{after}{11}{j}}$};
+ \node[small] at (20.85,25.9) {Индекс 2 перешёл от H к O};
+ \node[small] at (65.25,25.9) {\mathlabel{j} и \mathlabel{u} поменялись местами};
+\end{scope}
+% e: structure/grid 621028 (merge). f: SGEM-Holdout spe0175229.
+\begin{scope}[shift={(0,67.1)}]
+ \heading{д) Сокращение интервала}{е) Изменение угла}
+ \arrows{16.45}
+ \node at (9.35,16.45) {\setlength{\arraycolsep}{1.35mm}\fontsize{10pt}{11pt}\selectfont$\left(\begin{array}{@{}ll@{}}1&\orig{0}\\0&1\end{array}\right)$};
+ \node at (32.35,16.45) {\setlength{\arraycolsep}{1.35mm}\fontsize{10pt}{11pt}\selectfont$\left(\begin{array}{@{}ll@{}}1\mkern1mu\edit{0}&\\0&1\end{array}\right)$};
+ \node[eq] at (53.75,16.4) {$f_{\orig{1}}$};
+ \node[eq] at (76.75,16.4) {$f^{\edit{1}}$};
+ \draw[data] (51.5,19.5)--(56,23.59);
+ \draw[bypass] (74.25,23.4)--(79.25,19.68);
+ \node[small] at (20.85,26.8) {Две цифры в одной ячейке};
+ \node[small] at (65.25,26.8) {Направление от \mathlabel{f} к 1};
+\end{scope}
+\pgfresetboundingbox
+\path[use as bounding box] (0,0) rectangle (86.1,96.7);
+\end{tikzpicture}
+\end{document}

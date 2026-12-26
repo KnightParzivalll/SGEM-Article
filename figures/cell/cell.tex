@@ -1,0 +1,46 @@
+\documentclass[border=0pt]{standalone}
+\usepackage[no-math]{fontspec}
+\setmainfont{Liberation Sans}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{182B3B}
+\definecolor{sea}{HTML}{006D78}
+\definecolor{clay}{HTML}{B23F17}
+\definecolor{slate}{HTML}{465D6A}
+\definecolor{edge}{HTML}{AABBC3}
+\definecolor{fog}{HTML}{F0F3F5}
+\definecolor{foam}{HTML}{EAF4F5}
+\definecolor{sand}{HTML}{FCF1EB}
+\newcommand{\bodyfont}{\fontsize{8.5bp}{10.1bp}\selectfont}
+\newcommand{\detail}{\fontsize{8bp}{9.5bp}\selectfont}
+\newcommand{\emphfont}{\bodyfont\bfseries}
+\newcommand{\mathlabel}[1]{{\fontsize{9.5bp}{10bp}\selectfont$#1$}}
+\usepackage{graphicx}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,every node/.style={inner sep=0pt,outer sep=0pt,font=\bodyfont,text=ink}]
+\fill[fog,rounded corners=.65mm] (0,0) rectangle (27.6,9);
+\fill[foam,rounded corners=.65mm] (29.25,0) rectangle (56.85,9);
+\fill[sand,rounded corners=.65mm] (58.5,0) rectangle (86.1,9);
+\node[font=\emphfont,align=center] at (13.8,4.5) {Исходное\\изображение};
+\node[font=\emphfont,text=sea,align=center] at (43.05,4.5) {Увеличение\\интервала};
+\node[font=\emphfont,text=clay,align=center] at (72.3,4.5) {Объединение\\ячеек};
+\node at (13.8,17.1) {\includegraphics[width=27.2mm]{original.png}};
+\node at (43.05,17.1) {\includegraphics[width=27.2mm]{padding.png}};
+\node at (72.3,17.1) {\includegraphics[width=27.2mm]{merge.png}};
+\foreach \x in {43.05,49.5}{
+\draw[sea,rounded corners=.35mm,line width=.6pt] (\x+ .38,12.64) rectangle (\x+3.46,16.46);}
+\draw[clay,rounded corners=.35mm,dash pattern=on 1.8pt off 1.1pt,line width=.7pt] (72.1,12.64) rectangle (76.49,16.46);
+\draw[edge,line width=.45pt] (0,24)--(86.1,24);
+\node[font=\detail,align=center] at (13.8,27.5) {Сходство \mathlabel{S_v}};
+\node[font=\detail,align=center] at (13.8,34) {\mathlabel{S_s} без учёта\\интервала};
+\node[font=\detail,align=center] at (13.8,42.4) {\mathlabel{S_s} с учётом\\интервала};
+\node[font=\detail\bfseries,align=center] at (13.8,51.25) {Решение с учётом\\интервала};
+\foreach \x/\y/\z/\col/\pre in {43.05/{0{,}9962}/Допуск/sea/{0{,}9962},72.3/{0{,}7434}/На проверку/clay/{0{,}9724}}{
+\node at (\x,27.5) {\mathlabel{0{,}9893}};
+\node at (\x,34) {\mathlabel{\pre}};
+\node[text=\col] at (\x,42.4) {\mathlabel{\y}};
+\node[font=\emphfont,text=\col] at (\x,51.25) {\z};}
+\draw[edge,line width=.4pt] (0,46.8)--(86.1,46.8);
+\pgfresetboundingbox \path[use as bounding box] (0,0) rectangle (86.1,55.6);
+\end{tikzpicture}
+\end{document}

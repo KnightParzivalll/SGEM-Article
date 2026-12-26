@@ -1,0 +1,61 @@
+\documentclass[border=0pt]{standalone}
+\usepackage[no-math]{fontspec}
+\setmainfont{Liberation Sans}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{182B3B}
+\definecolor{sea}{HTML}{006D78}
+\definecolor{clay}{HTML}{B23F17}
+\definecolor{slate}{HTML}{465D6A}
+\definecolor{edge}{HTML}{AABBC3}
+\definecolor{fog}{HTML}{F0F3F5}
+\definecolor{foam}{HTML}{EAF4F5}
+\definecolor{sand}{HTML}{FCF1EB}
+\newcommand{\bodyfont}{\fontsize{8.5bp}{10.1bp}\selectfont}
+\newcommand{\detail}{\fontsize{8bp}{9.5bp}\selectfont}
+\newcommand{\emphfont}{\bodyfont\bfseries}
+
+\newcommand{\mathlabel}[1]{{\fontsize{9.5bp}{10bp}\selectfont$#1$}}
+\usepackage{graphicx}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=-1mm,every node/.style={inner sep=0pt,outer sep=0pt,font=\bodyfont,text=ink}]
+\tikzset{orig/.style={draw=sea,line width=.6pt,rounded corners=.4mm},edit/.style={draw=clay,line width=.6pt,dash pattern=on 1.5pt off 1pt,rounded corners=.4mm}}
+\node[font=\emphfont] at (21.5,2) {Исходное изображение};
+\node[font=\emphfont] at (64.6,2) {Рендер кандидата};
+\newcommand{\band}[3]{
+\fill[fog,rounded corners=.6mm] (.1,#1) rectangle (86,#1+5.7);
+\node[anchor=west,font=\emphfont] at (1.3,#1+2.85) {#2};
+\node[anchor=east,text=clay,font=\emphfont] at (84.8,#1+2.85) {#3};}
+\newcommand{\scores}[3]{\node at (43,#1) {\mathlabel{S_v=#2}\hspace{8mm}\mathlabel{S_s=#3}};}
+\band{5}{а) Перенос индекса на строку}{Ложный допуск}
+\node at (21.5,16.9) {\includegraphics[width=41mm]{sce0006335-source.png}};
+\node at (64.6,16.9) {\includegraphics[width=41mm]{sce0006335-candidate.png}};
+\draw[orig] (4.9,14) rectangle (6.7,16.4);
+\draw[edit] (48.5,15) rectangle (50.9,18.9);
+\scores{23.3}{0{,}9830}{0{,}9405}
+\band{27}{б) Замена цифры 1 буквой \mathlabel{\mathrm{l}}}{Ложный допуск}
+\node at (21.5,39.4) {\includegraphics[width=23mm]{sce0004972-source.png}};
+\node at (64.6,39.4) {\includegraphics[width=27mm]{sce0004972-candidate.png}};
+\draw[orig] (9.5,35.9) rectangle (13,43.3);
+\draw[edit] (53.5,36) rectangle (56,42.4);
+\scores{46.6}{0{,}9534}{0{,}9955}
+\band{50.5}{в) Замена \mathlabel{j} на \mathlabel{i}}{Ложный допуск после повтора}
+\node at (21.5,64) {\includegraphics[width=19mm]{st0082-source.png}};
+\node at (64.6,64) {\includegraphics[width=22mm]{st0082-candidate.png}};
+\draw[orig] (16.15,62.65) rectangle (19.1,69.25);
+\draw[edit] (60,63) rectangle (62.8,67.7);
+\scores{72.4}{0{,}9723}{0{,}9286}
+\band{76.3}{г) Разделение символа \mathlabel{X}}{На проверку}
+\begin{scope}
+\clip (0,82.5) rectangle (43,94);
+\node[anchor=north west] at (3.3,85) {\includegraphics[width=53mm]{source.png}};
+\end{scope}
+\node at (64.6,88.4) {\includegraphics[width=40mm]{render.png}};
+\draw[edit] (7,84.8) rectangle (10.85,89.1);
+\draw[edit] (10,84.6) rectangle (11.9,86.1);
+\draw[orig] (50.6,84.9) rectangle (55.7,89);
+\node at (21.5,96) {9 компонентов};
+\node at (64.6,96) {8 компонентов};
+\pgfresetboundingbox \path[use as bounding box] (0,0) rectangle (86.1,98.5);
+\end{tikzpicture}
+\end{document}

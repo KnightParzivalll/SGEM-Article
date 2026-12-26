@@ -1,127 +1,62 @@
-# Шаблон научной статьи НИТУ «МИСиС» (LaTeX)
+# Визуально-структурная проверка соответствия изображений математических выражений их LaTeX-представлениям на основе пространственных графов
 
-LaTeX-шаблон статьи для сборника НИТУ «МИСиС»: XeLaTeX, две колонки.  
-Репозиторий: [sadekovlar/misis-article-latex](https://github.com/sadekovlar/misis-article-latex)
+**И. В. Рябов, А. В. Белик · НИТУ МИСИС**
 
-Шаблон воспроизводит оформление эталонной статьи. **Параметры вёрстки заданы в `misisarticle.cls`** — в `.tex`-файле остаётся текст и команды титула.
+[![Сборка статьи](https://github.com/KnightParzivalll/SGEM-Article/actions/workflows/build.yml/badge.svg)](https://github.com/KnightParzivalll/SGEM-Article/actions/workflows/build.yml)
 
-## Быстрый старт
+[Исходник статьи](article.tex) · [Скачать PDF](https://github.com/KnightParzivalll/SGEM-Article/actions/workflows/build.yml) · [Код, модель и данные](#ссылки)
 
-1. Откройте `article.tex`.
-2. Компилятор: **XeLaTeX** (локально подойдёт и tectonic).
-3. Заполните коды, название, авторов, аннотацию и ключевые слова.
+## Аннотация
+
+В статье предложен метод SGEM (*Spatial Graph-based Expression Matching*) для автоматической проверки соответствия изображения математического выражения его LaTeX-представлению без эталонной транскрипции. Метод сопоставляет пространственные графы исходного изображения и рендера проверяемой записи. Многомасштабная сиамская сеть SGEM-MSN оценивает визуальное сходство сопоставленных компонентов, а структурная оценка учитывает их взаимное расположение.
+
+Метод оценивали на трёх наборах математических выражений. [SGEM-2000-R20](https://huggingface.co/datasets/KnightParzivalll/SGEM-2000-R20) использовали для разработки и настройки метода. [SGEM-Holdout](https://huggingface.co/datasets/KnightParzivalll/SGEM-Holdout) сформировали после настройки алгоритма сопоставления для контрольной оценки. [SGEM-Stress](https://huggingface.co/datasets/KnightParzivalll/SGEM-Stress) использовали для оценки чувствительности метода к заменам и удалениям символов.
+
+| Набор | Автоматически принятые записи без намеренных изменений | Автоматически принятые записи с искусственными ошибками |
+| --- | ---: | ---: |
+| SGEM-2000-R20 | 968 из 1 500 (64,5%) | 30 из 500 (6,0%) |
+| SGEM-Holdout | 252 из 375 (67,2%) | 6 из 125 (4,8%) |
+| SGEM-Stress | не применимо | 23 из 1 500 (1,5%) |
+
+На SGEM-Holdout на ручную проверку направлено 242 из 500 записей (48,4%). Все записи SGEM-Stress содержат искусственные ошибки.
+
+## Ссылки
+
+| Ресурс | Содержание |
+| --- | --- |
+| [Репозиторий SGEM](https://github.com/KnightParzivalll/SGEM) | Реализация метода и инструкции по воспроизведению экспериментов |
+| [Демо-галерея](https://knightparzivalll.github.io/SGEM/) | Интерактивные примеры сопоставления формул |
+| [SGEM-MSN](https://huggingface.co/KnightParzivalll/SGEM-MSN) | Модель и опубликованные веса |
+| [SGEM-Components](https://huggingface.co/datasets/KnightParzivalll/SGEM-Components) | Пары компонентов для обучения и оценки SGEM-MSN |
+| [SGEM-2000-R20](https://huggingface.co/datasets/KnightParzivalll/SGEM-2000-R20) | Набор формул для разработки и настройки метода |
+| [SGEM-Holdout](https://huggingface.co/datasets/KnightParzivalll/SGEM-Holdout) | Контрольный набор формул |
+| [SGEM-Stress](https://huggingface.co/datasets/KnightParzivalll/SGEM-Stress) | Набор формул с искусственными ошибками |
+
+## Как получить PDF
+
+### GitHub Actions
+
+Откройте [сборки Build](https://github.com/KnightParzivalll/SGEM-Article/actions/workflows/build.yml), выберите успешный запуск и скачайте **`article.pdf`** из раздела **Artifacts**.
+
+### Локальная сборка
+
+Понадобятся GNU Make, Tectonic (в CI используется **0.17.0**) и шрифт **Liberation Sans** для рисунков. Для оформления как в CI установите также **Times New Roman** и **Courier New**.
+
+```sh
+git clone https://github.com/KnightParzivalll/SGEM-Article.git
+cd SGEM-Article
+make article
+```
+
+Команда собирает десять рисунков из исходников TeX и PNG в `figures/`, затем создаёт **`build/article.pdf`**. Для сборки только рисунков используйте `make figures`, для удаления результатов сборки — `make clean`.
 
 ### Overleaf
 
-В Overleaf загружайте не весь репозиторий, а архив без примера:
+Запустите `make dist` (нужен Python 3), загрузите `dist/misis-article.zip` как новый проект и выберите **XeLaTeX**. Главный файл — `article.tex`. Архив уже содержит собранные PDF рисунков.
 
-```bash
-make dist
-# → dist/misis-article.zip
-```
+## Лицензии
 
-1. New Project → Upload Project → `dist/misis-article.zip`.
-2. Menu → Compiler → **XeLaTeX**.
-3. Главный файл — `article.tex`. Заполните блоки и нажмите Recompile.
+- Класс вёрстки [`misisarticle.cls`](misisarticle.cls) распространяется по LaTeX Project Public License 1.3c или более поздней версии. Файл [`LICENSE-LPPL`](LICENSE-LPPL) содержит текст LPPL 1.3c и относится только к этому классу.
+- Авторский текст статьи в исходнике [`article.tex`](article.tex) и в собранном PDF распространяется по лицензии [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Авторы — И. В. Рябов и А. В. Белик.
 
-### Локально
-
-```bash
-# macOS: MacTeX, либо brew install tectonic
-make article
-# PDF: build/article.pdf
-
-# либо прямо:
-tectonic article.tex
-xelatex article.tex && xelatex article.tex
-```
-
-Файл `misisarticle.cls` должен лежать рядом с вашим `.tex`.
-
-## Что заполнить в `article.tex`
-
-1. `\grnti{}`, `\asjc{}`, `\oecd{}` — коды, либо `{}`, если код не нужен.
-2. `\title{}` — название.
-3. `\misisauthor{ФИО}{кафедра}{город, страна}{email}` — на каждого автора. Первый попадает в левую колонку, остальные — в правую.
-4. `\abstract{}` или `\setabstract{}`, `\keywords{}` или `\setkeywords{}`. Пары команд эквивалентны.
-5. Разделы `\section{}`, `\subsection{}`, рисунки, таблицы и список `\begin{thebibliography}`.
-
-Список литературы набирается вручную в `thebibliography`. Класс оформляет этот список сам.
-
-### Минимальный пример
-
-```latex
-\documentclass{misisarticle}
-
-\grnti{47.01.07, 47.01.09}
-\asjc{1707, 2207}
-\oecd{1020, 1070}
-
-\title{Название статьи}
-
-\misisauthor{И.~О.~Иванов}{кафедра ... НИТУ «МИСиС»}{Москва, Россия}{student@edu.misis.ru}
-\misisauthor{П.~П.~Петров}{кафедра ... НИТУ «МИСиС»}{Москва, Россия}{student2@edu.misis.ru}
-
-\setabstract{Текст аннотации...}
-\setkeywords{ключевое слово 1, ключевое слово 2}
-
-\begin{document}
-\maketitle
-
-\section{Введение}
-Текст раздела...
-\end{document}
-```
-
-## Файлы
-
-| Файл | Назначение |
-|------|------------|
-| `article.tex` | Пустой шаблон |
-| `misisarticle.cls` | Класс оформления |
-| `example/` | Эталонная статья для проверки класса, в zip для Overleaf не входит |
-| `Makefile` | `make article`, `make example`, `make dist` |
-
-## Оформление
-
-| Элемент | Параметры |
-|---------|-----------|
-| Формат | A4, **две колонки** (IEEE-style) |
-| Поля | верх 1,9 см; низ 2,54 см; лево/право 1,57 см; зазор колонок 0,635 см |
-| Шрифт | Times New Roman, **10 pt** (в двухколоночном режиме). Если шрифта нет, класс берёт TeX Gyre Termes |
-| Переносы слов | **отключены** по всему документу |
-| Абзацный отступ | 0,51 см |
-| Классификация | `ГРНТИ …`, `ASJC …`, `OECD …` — подпись и коды **в одной строке** |
-| Название | 24 pt, по центру, на всю ширину; после него — строка отступа |
-| Авторы | 11 pt; невидимая таблица: **1-й слева, 2-й справа**, между колонками пустой зазор; внутри каждой ячейки текст **по центру** |
-| Аннотация | **Аннотация —** текст (метка и текст **жирным**, в колонках) |
-| Ключевые слова | **Ключевые слова —** текст (жирным) |
-| Раздел | **I. ВВЕДЕНИЕ** — римские цифры, small caps, по центру |
-| Подраздел | *A. LISA* — буквы A, B, C…, курсив |
-| Подписи рисунков | «Рис. N.», мелкий шрифт |
-| Подписи таблиц | «Таблица I.» (римские цифры) |
-| Литература | заголовок **ЛИТЕРАТУРА** по центру; `[N]` и текст на одной строке, мелкий шрифт |
-
-## Пример
-
-Каталог `example/` — полная статья, по которой сверяется класс. Это не заготовка для новой работы.
-
-```bash
-make example
-# готовый PDF для просмотра: example/build/example.pdf
-```
-
-Рядом с `example.tex` лежит ссылка `misisarticle.cls` на класс в корне, поэтому команда `\documentclass` такая же, как в шаблоне. PDF шаблона и примера можно скачать из артефактов [GitHub Actions](https://github.com/sadekovlar/misis-article-latex/actions): `article.pdf` и `example.pdf`.
-
-## Чек-лист перед сдачей
-
-- [ ] Компилятор: **XeLaTeX** (или tectonic)
-- [ ] Файл `misisarticle.cls` рядом с вашим `.tex`
-- [ ] Заполнены коды, аннотация и ключевые слова
-- [ ] Рисунки с подписями «Рис. N.»
-- [ ] Таблицы с подписями «Таблица …»
-- [ ] PDF собирается без ошибок
-
-## Лицензия
-
-Класс `misisarticle.cls` распространяется под [LPPL 1.3c](https://www.latex-project.org/lppl/). Текст лицензии — в файле `LICENSE`.
+Для PNG из наборов данных сведения об исходных материалах и условиях их использования приведены в карточках датасетов на Hugging Face. См. раздел [«Ссылки»](#ссылки).
