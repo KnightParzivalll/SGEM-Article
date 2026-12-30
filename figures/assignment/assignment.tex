@@ -1,90 +1,51 @@
 \documentclass[border=0pt]{standalone}
 \input{../font.tex}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{182B3B}
 \definecolor{sea}{HTML}{006D78}
 \definecolor{clay}{HTML}{B23F17}
-\definecolor{slate}{HTML}{465D6A}
 \definecolor{edge}{HTML}{AABBC3}
-\definecolor{fog}{HTML}{F0F3F5}
-\definecolor{foam}{HTML}{EAF4F5}
-\definecolor{sand}{HTML}{FCF1EB}
 \newcommand{\bodyfont}{\fontsize{8.5bp}{10.1bp}\selectfont}
 \newcommand{\detail}{\fontsize{8bp}{9.5bp}\selectfont}
 \newcommand{\emphfont}{\bodyfont\bfseries}
 \newcommand{\mathlabel}[1]{{\fontsize{9.5bp}{10bp}\selectfont$#1$}}
 \begin{document}
 \begin{tikzpicture}[x=1mm,y=-1mm,
- every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\bodyfont,align=center},
- stem/.style={draw=slate,line width=.54pt,rounded corners=.65mm},
- flow/.style={stem,-{Latex[length=1.48mm,width=1.28mm]}},
- data/.style={flow,draw=sea,line width=.64pt},
- bypass/.style={flow,draw=clay,dash pattern=on 2.2pt off 1.65pt},
- box/.style={rounded corners=.92mm,line width=.45pt}]
-\newcommand{\panel}[5]{\path[box,#5] (#1,#2) rectangle (#3,#4);}
-
-% Panel A: both assignments are retained until the comparison.
-\panel{.12}{.1}{85.98}{6.8}{fill=fog}
-\node[font=\emphfont] at (43.05,3.45) {а) Схема назначения пар вершин};
-\panel{.15}{9.3}{38.45}{18.3}{fill=foam,draw=sea}
-\node[text=sea,font=\emphfont] at (19.3,13.8) {Стоимость пар \mathlabel{C_{ij}}};
-\draw[flow] (38.45,13.8) -- (47.65,13.8);
-\panel{47.65}{9.3}{85.95}{18.3}{fill=foam,draw=sea}
-\node[text=sea,font=\emphfont] at (66.8,13.8) {Венгерский метод};
-\draw[flow] (66.8,18.3) -- (66.8,22);
-\panel{47.65}{22}{85.95}{33.4}{fill=fog}
-\node at (66.8,27.7) {Уточнение по связям\\с соседями};
-\draw[data] (47.65,27.7) -- (38.45,27.7);
-\panel{.15}{22}{38.45}{33.4}{fill=ink}
-\node[font=\emphfont,text=white] at (19.3,25.55) {SGEM-MSN};
-\node[font=\detail,text=white] at (19.3,29.9) {Для \mathlabel{C_{ij}\leq C_{ik}+0{,}05}};
-\draw[data] (19.3,33.4) -- (19.3,37.4);
-\draw[flow] (66.8,33.4) -- (66.8,37.4);
-\panel{.15}{37.4}{38.45}{48.8}{fill=fog}
-\node[font=\detail] at (19.3,43.1) {Повторное назначение\\и уточнение по связям};
-\draw[flow] (38.45,43.1) -- (47.65,43.1);
-\panel{47.65}{37.4}{85.95}{48.8}{fill=foam,draw=sea}
-\node[text=sea,font=\emphfont] at (66.8,43.1) {Выбор назначения};
-\draw[flow] (66.8,48.8) -- (66.8,52.6);
-\panel{.15}{52.6}{85.95}{60.4}{fill=white,draw=ink}
-\node[font=\detail\bfseries] at (43.05,56.5) {Проверка покрытия вершин и сохранности связей};
-% Panel B: archived masks of SGEM-Holdout sce0006681, matched pairs in original order.
-\panel{.12}{63.6}{85.98}{70.3}{fill=fog}
-\node[font=\emphfont] at (43.05,66.95) {б) Соответствия между компонентами};
-\draw[edge,line width=.45pt] (61.2,72.7)--(61.2,114.3);
-\node[font=\detail\bfseries] at (73.75,77.25) {Исходное\\изображение};
-\node at (73.75,84.75) {\mathlabel{w_M=2}};
-\node[font=\detail\bfseries] at (73.75,105.45) {Рендер LaTeX};
-\node at (73.75,110.75) {\mathlabel{w^M=2}};
-\node[anchor=north west] at (.2,72.6) {\includegraphics[width=59.52mm]{source.png}};
-\node[anchor=north west] at (.135,95.3) {\includegraphics[width=59.649mm]{render.png}};
+ every node/.style={inner sep=0pt,outer sep=0pt,text=ink,font=\bodyfont,align=center}]
+% Archived masks of SGEM-Holdout sce0006681, matched pairs in original order.
+\draw[edge,line width=.45pt] (61.2,1.7)--(61.2,43.3);
+\node[font=\detail\bfseries] at (73.75,6.25) {Исходное\\изображение};
+\node at (73.75,13.75) {\mathlabel{w_M=2}};
+\node[font=\detail\bfseries] at (73.75,34.45) {Рендер LaTeX};
+\node at (73.75,39.75) {\mathlabel{w^M=2}};
+\node[anchor=north west] at (.2,1.6) {\includegraphics[width=59.52mm]{source.png}};
+\node[anchor=north west] at (.135,24.3) {\includegraphics[width=59.649mm]{render.png}};
 \tikzset{frame/.style={draw=sea,line width=.55pt},
  moved/.style={draw=clay,line width=.72pt},
  pair/.style={draw=sea,line width=.61pt,line join=round},
  index/.style={draw=clay,line width=.79pt,dash pattern=on 2.15pt off 1.5pt},
  number/.style={circle,fill=sea,text=white,minimum size=5.1mm,font=\emphfont}}
 % IDs 1,3,2,4,0 in the source graph.
-\begin{scope}[shift={(.2,72.6)},x=.465mm,y=-.465mm]
+\begin{scope}[shift={(.2,1.6)},x=.465mm,y=-.465mm]
 \foreach \a/\b/\c/\d in {13/8/39/26,71/11/87/14,71/16/87/19,98/1/114/26}
 \draw[frame] (\a,\b) rectangle (\c,\d);
 \draw[moved] (40,15) rectangle (61,31);
 \end{scope}
 % IDs 2,0,3,4,1 in the render graph.
-\begin{scope}[shift={(.135,95.3)},x=.337mm,y=-.337mm]
+\begin{scope}[shift={(.135,24.3)},x=.337mm,y=-.337mm]
 \foreach \a/\b/\c/\d in {17/35/45/55,98/38/126/40,98/47/126/49,141/26/158/54}
 \draw[frame] (\a,\b) rectangle (\c,\d);
 \draw[moved] (49,17) rectangle (81,37);
 \end{scope}
-\draw[pair] (12.29,84.69)--(10.582,107.095);
-\draw[index] (23.6825,87.015)--(22.04,101.029);
-\draw[pair] (33.215,78.4125)--(31.87,78.4125)--(33.9,93.94)--(35.6,108.106);
-\draw[pair] (39,81.435)--(41.8,93.94)--(44.2,106.7)--(44.2,111.476)--(42.597,111.476);
-\draw[pair] (49.49,84.69)--(50.5165,104.062);
+\draw[pair] (12.29,13.69)--(10.582,36.095);
+\draw[index] (23.6825,16.015)--(22.04,30.029);
+\draw[pair] (33.215,7.4125)--(31.87,7.4125)--(33.9,22.94)--(35.6,37.106);
+\draw[pair] (39,10.435)--(41.8,22.94)--(44.2,35.7)--(44.2,40.476)--(42.597,40.476);
+\draw[pair] (49.49,13.69)--(50.5165,33.062);
 \foreach \x/\n in {11.6/1,33.9/3,41.8/4,49.97/5}
-\node[number] at (\x,93.94) {\n};
-\node[number,fill=clay] at (22.87,93.94) {2};
+\node[number] at (\x,22.94) {\n};
+\node[number,fill=clay] at (22.87,22.94) {2};
 \pgfresetboundingbox
-\path[use as bounding box] (0,0) rectangle (86.1,115.2);
+\path[use as bounding box] (0,0) rectangle (86.1,44.2);
 \end{tikzpicture}
 \end{document}
